@@ -41,7 +41,9 @@ export default function LoyaltyDashboard() {
     if (points < reward.points) return;
     setPoints(p=>p-reward.points);
     setHistory(h=>[{ id:nextId, date:new Date().toISOString().slice(0,10),
-      activity:`Redeemed ${reward.name}`, earned:0, redeemed:reward.points, balance:points-reward.points },
+      activity:`Redeemed ${reward.name}`, 
+      earned:0, redeemed:reward.points, 
+      balance:points-reward.points },
       ...h]);
     setNextId(n=>n+1);
     setToast(`Redeemed: ${reward.name}!`);
@@ -51,8 +53,12 @@ export default function LoyaltyDashboard() {
   const referFriend = () => {
     const bonus = 500;
     setPoints(p=>p+bonus);
-    setHistory(h=>[{ id:nextId, date:new Date().toISOString().slice(0,10),
-      activity:"Referral Bonus", earned:bonus, redeemed:0, balance:points+bonus }, ...h]);
+    setHistory(h=>[{ id:nextId, 
+      date:new Date().toISOString().slice(0,10),
+      activity:"Referral Bonus", 
+      earned:bonus, 
+      redeemed:0, 
+      balance:points+bonus }, ...h]);
     setNextId(n=>n+1);
     setToast(`+${bonus} points from referral!`);
     setTimeout(()=>setToast(null),3000);

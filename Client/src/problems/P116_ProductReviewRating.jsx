@@ -45,10 +45,17 @@ export default function ProductReviewRating() {
   };
 
   const submitReview = () => {
-    if (!form.title.trim()||!form.body.trim()||!form.reviewer.trim()) { setFormError("All fields required"); return; }
-    if (form.rating===0) { setFormError("Please select a rating"); return; }
-    setReviews(rs=>[...rs,{ id:nextId, ...form, helpful:0, notHelpful:0, date:new Date().toISOString().slice(0,10) }]);
-    setNextId(n=>n+1); setForm({ title:"", body:"", rating:0, reviewer:"" }); setFormError("");
+    if (!form.title.trim()||!form.body.trim()||!form.reviewer.trim()) { 
+      setFormError("All fields required"); 
+      return; }
+    if (form.rating===0) { 
+      setFormError("Please select a rating"); 
+      return; }
+    setReviews(rs=>[...rs,{ id:nextId, ...form, helpful:0, notHelpful:0, 
+      date:new Date().toISOString().slice(0,10) }]);
+    setNextId(n=>n+1); 
+    setForm({ title:"", body:"", rating:0, reviewer:"" });
+     setFormError("");
   };
 
   const Stars = ({ rating, size=16, interactive=false, hover=0, onHover=()=>{}, onClick=()=>{} }) => (

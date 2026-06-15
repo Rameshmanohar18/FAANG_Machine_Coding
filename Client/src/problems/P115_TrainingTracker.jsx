@@ -52,7 +52,10 @@ export default function TrainingTracker() {
 
   const pathProgress = (path) => {
     const done = path.courses.filter(c=>c.completed).length;
-    return { done, total:path.courses.length, pct:Math.round((done/path.courses.length)*100) };
+    return {
+       done,
+        total:path.courses.length,
+         pct:Math.round((done/path.courses.length)*100) };
   };
 
   const isOverdue = (course) => !course.completed && course.dueDate < today;
