@@ -42,9 +42,17 @@ export default function MeetingRoomBooking() {
   };
 
   const book = (roomId) => {
-    if (!form.title.trim() || !form.organiser.trim()) { setFormError("Title and organiser required"); return; }
-    if (form.start >= form.end) { setFormError("End time must be after start time"); return; }
-    if (isConflict(roomId, form.start, form.end)) { setFormError("Room is already booked for this time"); return; }
+    if (!form.title.trim() || !form.organiser.trim()) {
+       setFormError("Title and organiser required");
+        return; }
+    if (form.start >= form.end)
+       { 
+        setFormError("End time must be after start time"); 
+        return; }
+    if (isConflict(roomId, form.start, form.end))
+       {
+         setFormError("Room is already booked for this time");
+          return; }
     setBookings(bs=>[...bs,{ id:nextId, roomId, ...form, attendees:+form.attendees, date }]);
     setNextId(n=>n+1); setShowForm(null); setFormError("");
     setForm({ title:"", organiser:"", attendees:1, start:"9:00", end:"10:00" });
