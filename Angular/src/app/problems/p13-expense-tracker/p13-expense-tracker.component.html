@@ -1,0 +1,67 @@
+<div class="card">
+  <h2 class="card-title">💰 Expense Tracker</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Intuit, JP Morgan.</strong> Budget alerts, add/edit/delete, filter + sort.</p>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="label">Total Income</div><div class="summary-val" style="color:var(--ok)">₹{{totalIncome|number}}</div></div>
+    <div class="summary-card"><div class="label">Total Expense</div><div class="summary-val" style="color:var(--err)">₹{{totalExpense|number}}</div></div>
+    <div class="summary-card"><div class="label">Net Balance</div><div class="summary-val" [style.color]="balance>=0?'var(--ok)':'var(--err)'">₹{{balance|number}}</div></div>
+  </div>
+  <div class="layout">
+    <!-- Form + Budgets -->
+    <div class="sidebar">
+      <div class="sub-card" style="margin-bottom:20px">
+        <div class="label" style="margin-bottom:12px">{{editing!=null?'Edit':'Add'}} Transaction</div>
+        <div class="type-toggle">
+          <button class="btn btn-sm" [class.btn-success]="form.type==='income'" [class.btn-ghost]="form.type!=='income'" (click)="form.type='income'">💚 Income</button>
+          <button class="btn btn-sm" [class.btn-danger]="form.type==='expense'" [class.btn-ghost]="form.type!=='expense'" (click)="form.type='expense'">🔴 Expense</button>
+        </div>
+        <div class="form-row"><label class="label">Category</label>
+          <select class="select" [(ngModel)]="form.category"><option *ngFor="let c of categories" [value]="c">{{c}}</option></select></div>
+        <div class="form-row"><label class="label">Amount</label>
+          <input class="input" type="number" [(ngModel)]="form.amount" />
+          <span class="err-msg" *ngIf="errors['amount']">{{errors['amount']}}</span></div>
+        <div class="form-row"><label class="label">Description</label>
+          <input class="input" [(ngModel)]="form.desc" />
+          <span class="err-msg" *ngIf="errors['desc']">{{errors['desc']}}</span></div>
+        <div class="form-row"><label class="label">Date</label><input class="input" type="date" [(ngModel)]="form.date" /></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" style="flex:1" (click)="submit()">{{editing!=null?'Update':'Add'}}</button>
+          <button *ngIf="editing!=null" class="btn btn-ghost btn-sm" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+      <div class="label" style="margin-bottom:12px">Budget Usage</div>
+      <div *ngFor="let [cat,budget] of budgetEntries" style="margin-bottom:12px">
+        <div class="budget-label" [style.color]="catPct(cat)>=80?'var(--warn)':'var(--t2)'">
+          <span>{{catIcons[cat]}} {{cat}}</span>
+          <span>₹{{catSpend(cat)|number}} / ₹{{budget|number}}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"
+          [style.width]="catPct(cat)+'%'"
+          [style.background]="catPct(cat)>=100?'var(--err)':catPct(cat)>=80?'var(--warn)':'var(--ok)'"></div></div>
+        <div *ngIf="catPct(cat)>=80" style="font-size:11px;color:var(--warn);margin-top:2px">⚠ {{catPct(cat)>=100?'Over budget!':'Near limit'}}</div>
+      </div>
+    </div>
+    <!-- Transaction List -->
+    <div class="txn-list">
+      <div class="filter-row">
+        <select class="select" style="width:auto" [(ngModel)]="filterType">
+          <option value="All">All</option><option value="income">Income</option><option value="expense">Expense</option>
+        </select>
+        <select class="select" style="width:auto" [(ngModel)]="filterCat">
+          <option value="All">All</option><option *ngFor="let c of categories" [value]="c">{{c}}</option>
+        </select>
+        <div style="display:flex;gap:4px;margin-left:auto">
+          <button class="btn btn-sm" [class.btn-primary]="sortBy==='date'" [class.btn-ghost]="sortBy!=='date'" (click)="sortBy='date'">Date</button>
+          <button class="btn btn-sm" [class.btn-primary]="sortBy==='amount'" [class.btn-ghost]="sortBy!=='amount'" (click)="sortBy='amount'">Amount</button>
+        </div>
+      </div>
+      <div class="txn-item" *ngFor="let t of filtered" [style.border-left-color]="t.type==='income'?'var(--ok)':'var(--err)'">
+        <span style="font-size:20px">{{catIcons[t.category]}}</span>
+        <div style="flex:1;min-width:0"><div style="font-weight:600;color:var(--t1);font-size:13px">{{t.desc}}</div><div style="font-size:11px;color:var(--t3)">{{t.category}} · {{t.date}}</div></div>
+        <span [style.color]="t.type==='income'?'var(--ok)':'var(--err)'" style="font-weight:800;font-size:17px;flex-shrink:0">{{t.type==='income'?'+':'-'}}₹{{t.amount|number}}</span>
+        <button class="btn btn-ghost btn-sm" (click)="startEdit(t)">✏</button>
+        <button class="btn btn-danger btn-sm" (click)="deleteTxn(t.id)">✕</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.layout { display:flex; gap:32px; flex-wrap:wrap; }
+.builder,.preview { flex:1; min-width:280px; }
+.type-btns { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.field-config { background:var(--glass2); border:1px solid var(--gb); border-radius:8px; padding:16px; margin-bottom:12px; }
+.field-header { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.label-input  { flex:1; background:transparent; border:none; outline:none; color:var(--t1); font-weight:700; font-size:13px; font-family:var(--font); }
+.field-opts   { display:flex; gap:12px; flex-wrap:wrap; }
+.opt-label    { display:flex; align-items:center; gap:4px; font-size:11px; color:var(--t2); cursor:pointer; }
+.mini-input   { width:50px; background:var(--glass); border:1px solid var(--gb); border-radius:4px; color:var(--t1); padding:2px 6px; font-size:11px; outline:none; }
+.check-label  { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; color:var(--t2); }
+.err-msg      { color:var(--err); font-size:11px; margin-top:4px; display:block; }
+.input.error,.textarea.error,.select.error { border-color:var(--err); box-shadow:0 0 0 3px rgba(239,68,68,.2); }
+.success-box  { margin-top:16px; background:var(--ok-bg); border:1px solid rgba(16,185,129,.3); border-radius:8px; padding:16px; pre{font-size:11px;color:var(--t2);white-space:pre-wrap;} }

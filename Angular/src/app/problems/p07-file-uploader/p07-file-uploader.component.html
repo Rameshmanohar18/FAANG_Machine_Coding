@@ -1,0 +1,40 @@
+<div class="card">
+  <h2 class="card-title">📁 File Uploader with Progress</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Dropbox, Google, ServiceNow.</strong> Drag & drop, validation, progress, previews.</p>
+
+  <div class="drop-zone"
+    [class.dragging]="dragging"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()">
+    <div style="font-size:40px;margin-bottom:12px">📂</div>
+    <div style="font-weight:700;color:var(--t1);margin-bottom:4px">Drop files here or click to browse</div>
+    <div style="font-size:11px;color:var(--t3)">Images & PDFs only · Max 5MB per file</div>
+    <input #fileInput type="file" multiple accept="image/*,application/pdf" style="display:none" (change)="onFileSelect($event)" />
+  </div>
+
+  <div class="file-list" *ngIf="files.length">
+    <div class="file-row" *ngFor="let f of files">
+      <img *ngIf="f.preview" [src]="f.preview" [alt]="f.name" class="preview-img" />
+      <div *ngIf="!f.preview" class="file-icon">📄</div>
+
+      <div class="file-info">
+        <div class="file-header">
+          <span class="file-name">{{ f.name }}</span>
+          <span class="file-status" [style.color]="statusColors[f.status]">{{ f.status }}</span>
+        </div>
+        <div class="file-meta">{{ formatSize(f.size) }} · {{ f.mimeType.split('/')[1]?.toUpperCase() }}</div>
+        <div class="err-text" *ngIf="f.error">⚠ {{ f.error }}</div>
+        <div class="progress-bar" *ngIf="!f.error && f.status !== 'cancelled'">
+          <div class="progress-fill" [style.width]="f.progress+'%'" [style.background]="f.status==='done'?'var(--ok)':'var(--a2)'"></div>
+        </div>
+      </div>
+
+      <div class="file-actions">
+        <button *ngIf="f.status==='uploading'" class="btn btn-warn btn-sm" (click)="cancel(f.id)">⏸</button>
+        <button class="btn btn-danger btn-sm" (click)="remove(f.id)">✕</button>
+      </div>
+    </div>
+  </div>
+</div>

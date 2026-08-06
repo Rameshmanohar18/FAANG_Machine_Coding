@@ -1,0 +1,59 @@
+<div class="card">
+  <h2 class="card-title">🔧 Visual Workflow Builder</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, Zapier.</strong> Drag-reorder, async simulation, JSON export.</p>
+  <div class="layout">
+    <div class="canvas">
+      <div class="type-btns">
+        <button *ngFor="let [type,meta] of stepTypes" class="btn btn-ghost btn-sm"
+          [style.border-color]="meta.color" [style.color]="meta.color" (click)="addStep(type)">
+          {{meta.icon}} {{meta.label}}
+        </button>
+      </div>
+      <div class="steps-list">
+        <ng-container *ngFor="let step of steps; let i=index">
+          <div class="connector" *ngIf="i>0">↓</div>
+          <div class="step-card" draggable="true"
+            [style.border-left-color]="stepTypeMeta[step.type].color"
+            [style.border-color]="step.status==='running'?stepTypeMeta[step.type].color:step.status==='done'?'var(--ok)':step.status==='error'?'var(--err)':'var(--gb)'"
+            (dragstart)="onDragStart(i)" (dragover)="$event.preventDefault()" (drop)="onDrop(i)">
+            <div class="step-header">
+              <span>{{stepTypeMeta[step.type].icon}}</span>
+              <input class="step-name-input" [value]="step.name" (input)="updateName(step.id,$any($event.target).value)" />
+              <span class="step-status" [style.color]="statusColors[step.status]">{{step.status}}</span>
+              <button class="btn btn-danger btn-sm" (click)="removeStep(step.id)" [disabled]="running">✕</button>
+            </div>
+            <input *ngIf="['action','condition','notification'].includes(step.type)" class="input"
+              style="font-size:11px;padding:6px 10px;margin-top:8px"
+              [placeholder]="'Configure '+step.type+'...'" [value]="step.config['value']"
+              (input)="updateConfig(step.id,'value',$any($event.target).value)" />
+            <div *ngIf="step.type==='delay'" class="delay-row">
+              Wait <input type="number" min="1" max="10" [value]="step.config['seconds']"
+                (input)="updateConfig(step.id,'seconds',+$any($event.target).value)"
+                class="mini-input" /> seconds
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="err-list">
+        <div class="err-item" *ngFor="let e of errors">⚠ {{e}}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" (click)="runWorkflow()" [disabled]="running">
+          <span *ngIf="running" class="spinner" style="width:14px;height:14px;border-width:2px"></span>
+          {{running ? 'Running...' : '▶ Run Workflow'}}
+        </button>
+        <button class="btn btn-ghost btn-sm" (click)="exportJSON()">⬇ Export JSON</button>
+      </div>
+    </div>
+    <div class="log-panel">
+      <div class="label" style="margin-bottom:12px">Execution Log</div>
+      <div class="log-box">
+        <div *ngIf="!log.length" style="color:var(--t3)">Run to see logs...</div>
+        <div *ngFor="let entry of log" class="log-entry"
+          [style.color]="entry.includes('❌')?'var(--err)':entry.includes('✅')?'var(--ok)':'var(--info)'">
+          {{entry}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

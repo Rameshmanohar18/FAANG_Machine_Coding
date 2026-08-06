@@ -1,0 +1,17 @@
+.layout{display:flex;gap:24px;flex-wrap:wrap}
+.canvas{flex:1;min-width:280px}
+.type-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.steps-list{display:flex;flex-direction:column;gap:4px}
+.connector{display:flex;justify-content:center;height:20px;align-items:center;color:var(--t3);font-size:18px}
+.step-card{background:var(--glass2);border:1px solid var(--gb);border-left:4px solid;border-radius:8px;padding:12px 16px;cursor:grab;transition:all var(--tr)}
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.step-name-input{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-weight:700;font-size:13px;font-family:var(--font)}
+.step-status{font-size:11px;font-weight:700;text-transform:uppercase}
+.delay-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t3);margin-top:8px}
+.mini-input{width:50px;background:var(--glass);border:1px solid var(--gb);border-radius:4px;color:var(--t1);padding:2px 6px;font-size:11px;outline:none}
+.err-list{margin-top:16px;display:flex;flex-direction:column;gap:4px}
+.err-item{background:var(--err-bg);border:1px solid rgba(239,68,68,.3);border-radius:4px;padding:6px 12px;font-size:11px;color:var(--err)}
+.actions{display:flex;gap:12px;margin-top:20px}
+.log-panel{min-width:220px;flex:0 0 220px}
+.log-box{background:var(--glass);border:1px solid var(--gb);border-radius:8px;padding:12px;font-family:var(--mono);font-size:11px;min-height:200px;max-height:400px;overflow-y:auto}
+.log-entry{padding:2px 0;border-bottom:1px solid var(--gb)}

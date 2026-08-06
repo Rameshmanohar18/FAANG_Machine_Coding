@@ -1,0 +1,39 @@
+<div class="card">
+  <h2 class="card-title">📸 Infinite Scroll Photo Grid</h2>
+  <p style="margin-bottom:20px">
+    <strong>Asked at Meta, Google, Flipkart.</strong>
+    IntersectionObserver-based infinite scroll with skeleton loaders, error handling.
+  </p>
+
+  <div class="photo-grid">
+    <div class="photo-card" *ngFor="let photo of photos">
+      <img [src]="getImgUrl(photo.id)" [alt]="photo.author" loading="lazy" />
+      <div class="photo-info">
+        <div class="photo-author">{{ photo.author }}</div>
+        <div class="photo-dims">{{ photo.width }}×{{ photo.height }}</div>
+      </div>
+    </div>
+
+    <!-- Skeletons -->
+    <div class="skeleton-card" *ngFor="let s of loading ? skeletons : []">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line wide"></div>
+        <div class="skeleton-line narrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-banner" *ngIf="error">
+    <span>{{ error }}</span>
+    <button class="btn btn-danger btn-sm" (click)="retry()">Retry</button>
+  </div>
+
+  <!-- Sentinel -->
+  <div #sentinel style="height:20px"></div>
+
+  <div class="all-loaded" *ngIf="!hasMore">
+    ✅ All {{ photos.length }} photos loaded
+  </div>
+</div>

@@ -1,0 +1,10 @@
+.alert-banner{background:var(--warn-bg);border:1px solid rgba(245,158,11,.3);border-radius:4px;padding:6px 12px;font-size:11px;color:var(--warn);margin-bottom:4px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.portfolio-badge{margin-left:auto;background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:8px 16px;font-size:13px}
+.layout{display:flex;gap:24px;flex-wrap:wrap}
+.watch-list{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.stock-row{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.stock-id{min-width:60px}
+.add-panel{min-width:180px;flex:0 0 180px;display:flex;flex-direction:column;gap:8px}
+.add-btn{justify-content:flex-start;gap:8px}
+.mini-input{width:60px;background:var(--glass);border:1px solid var(--gb);border-radius:4px;color:var(--t1);padding:4px 6px;font-size:11px;outline:none}

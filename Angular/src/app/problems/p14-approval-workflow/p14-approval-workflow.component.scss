@@ -1,0 +1,18 @@
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:rgba(13,16,37,.95);backdrop-filter:blur(16px);border:1px solid var(--gb2);border-radius:8px;padding:10px 16px;font-size:13px;color:var(--t1);box-shadow:var(--sh2);animation:slideUp .2s ease}
+.layout{display:flex;gap:24px;flex-wrap:wrap}
+.form-panel{min-width:280px;flex:0 0 280px}
+.sub-card{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px}
+.chain-preview{background:var(--abg);border:1px solid rgba(124,58,237,.3);border-radius:4px;padding:12px;margin-bottom:12px;font-size:11px;color:var(--a2)}
+.req-list{flex:1;min-width:0}
+.empty{color:var(--t3);font-size:13px;padding:24px;text-align:center}
+.req-card{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px;cursor:pointer;margin-bottom:12px;transition:all var(--tr);&.expanded{border-color:var(--a);}}
+.req-header{display:flex;justify-content:space-between;margin-bottom:8px}
+.req-title{font-weight:700;color:var(--t1);font-size:13px}
+.req-meta{font-size:11px;color:var(--t3);margin-bottom:12px}
+.level-chain{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.level-badge{padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:700;border:1px solid var(--gb)}
+.action-panel{margin-top:16px;border-top:1px solid var(--gb);padding-top:16px}
+.audit-trail{margin-top:16px;border-top:1px solid var(--gb);padding-top:12px}
+.audit-entry{display:flex;gap:12px;font-size:11px;color:var(--t2);padding:4px 0;border-bottom:1px solid var(--gb)}
+.err-msg{color:var(--err);font-size:11px;display:block;margin-top:4px}

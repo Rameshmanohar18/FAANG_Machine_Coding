@@ -1,0 +1,39 @@
+<div class="card">
+  <h2 class="card-title">📈 Stock Watchlist</h2>
+  <p style="margin-bottom:20px"><strong>Asked at JP Morgan, Wells Fargo, Goldman Sachs.</strong> Live prices, sparklines, alerts.</p>
+  <div *ngFor="let a of firedAlerts" class="alert-banner">{{a}}</div>
+  <div class="controls">
+    <button class="btn btn-sm" [class.btn-success]="paused" [class.btn-danger]="!paused" (click)="togglePause()">{{paused?'▶ Resume':'⏸ Pause'}}</button>
+    <button *ngFor="let s of ['symbol','price','change']" class="btn btn-sm" [class.btn-primary]="sortBy===s" [class.btn-ghost]="sortBy!==s" (click)="sortBy=s as any">Sort: {{s}}</button>
+    <div class="portfolio-badge">Portfolio: <strong style="color:var(--ok)">${{portfolioValue()|number:'1.2-2'}}</strong></div>
+  </div>
+  <div class="layout">
+    <div class="watch-list">
+      <div class="stock-row" *ngFor="let sym of sorted">
+        <div class="stock-id"><div style="font-weight:800;font-size:17px">{{sym}}</div><div style="font-size:11px;color:var(--t3)">{{allStocks | filter:sym}}</div></div>
+        <svg width="80" height="30"><polyline [attr.points]="getSparkPoints(sym)" fill="none" [attr.stroke]="isUp(sym)?'var(--ok)':'var(--err)'" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div style="flex:1;text-align:right">
+          <div style="font-weight:800;font-size:20px;font-family:var(--mono)">${{prices[sym]|number:'1.2-2'}}</div>
+          <div [style.color]="isUp(sym)?'var(--ok)':'var(--err)'" style="font-size:13px;font-weight:700">{{isUp(sym)?'+':''}}{{changePct(sym)|number:'1.2-2'}}%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <input type="number" min="0" [ngModel]="holdings[sym]" (ngModelChange)="holdings[sym]=$event" class="mini-input" style="text-align:center" />
+          <span style="font-size:11px;color:var(--t3)">shares</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <input type="number" placeholder="Alert $" [(ngModel)]="alertInputs[sym]" class="mini-input" />
+          <button class="btn btn-warn btn-sm" (click)="setAlert(sym)">🔔</button>
+        </div>
+        <button class="btn btn-danger btn-sm" (click)="toggleWatch(sym)">✕</button>
+      </div>
+    </div>
+    <div class="add-panel">
+      <div class="label" style="margin-bottom:12px">Add to Watchlist</div>
+      <button *ngFor="let s of availableStocks()" class="btn btn-ghost btn-sm add-btn" (click)="toggleWatch(s.symbol)">
+        <span style="font-weight:700;color:var(--a2)">{{s.symbol}}</span>
+        <span style="font-size:11px;color:var(--t3)">{{s.sector}}</span>
+      </button>
+      <div *ngIf="!availableStocks().length" style="color:var(--t3);font-size:11px">All added</div>
+    </div>
+  </div>
+</div>

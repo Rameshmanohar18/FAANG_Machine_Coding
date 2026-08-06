@@ -1,0 +1,59 @@
+<div class="card">
+  <h2 class="card-title">📋 Editable Data Grid</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, Salesforce, Intuit.</strong> Inline edit, sort, filter, bulk delete, undo, CSV export.</p>
+
+  <div class="toolbar">
+    <button class="btn btn-primary btn-sm" (click)="addRow()">+ Add Row</button>
+    <button *ngIf="selected.length" class="btn btn-danger btn-sm" (click)="deleteSelected()">🗑 Delete ({{ selected.length }})</button>
+    <button *ngIf="deleted" class="btn btn-warn btn-sm" (click)="undo()">↩ Undo Delete</button>
+    <button class="btn btn-ghost btn-sm" (click)="exportCSV()" style="margin-left:auto">⬇ Export CSV</button>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:40px">
+            <input type="checkbox" [checked]="selected.length===displayed.length&&displayed.length>0" (change)="toggleAll()" style="accent-color:var(--a2)" />
+          </th>
+          <th *ngFor="let col of columns">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <button class="sort-btn" (click)="toggleSort(col.key)" [class.active]="sortCol===col.key">
+                {{ col.label }} {{ sortCol===col.key ? (sortDir==='asc' ? '↑' : '↓') : '↕' }}
+              </button>
+              <input class="filter-input" placeholder="Filter..." [(ngModel)]="filters[col.key]" />
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of displayed" [class.selected]="selected.includes(row.id)">
+          <td><input type="checkbox" [checked]="selected.includes(row.id)" (change)="toggleSelect(row.id)" style="accent-color:var(--a2)" /></td>
+          <td *ngFor="let col of columns" (dblclick)="startEdit(row.id, col.key, row[col.key as keyof typeof row])" style="cursor:cell" title="Double-click to edit">
+            <!-- Editing -->
+            <ng-container *ngIf="editing?.rowId===row.id && editing?.col===col.key">
+              <select *ngIf="col.type==='select'||col.type==='bool'" class="select" style="padding:4px 8px"
+                [(ngModel)]="editVal" (blur)="commitEdit()" (keydown.enter)="commitEdit()">
+                <ng-container *ngIf="col.type==='bool'">
+                  <option value="true">Yes</option><option value="false">No</option>
+                </ng-container>
+                <option *ngFor="let o of col.options" [value]="o">{{ o }}</option>
+              </select>
+              <input *ngIf="col.type!=='select'&&col.type!=='bool'" class="input" style="padding:4px 8px"
+                [type]="col.type" [(ngModel)]="editVal" (blur)="commitEdit()" (keydown.enter)="commitEdit()" />
+            </ng-container>
+            <!-- Display -->
+            <ng-container *ngIf="!(editing?.rowId===row.id && editing?.col===col.key)">
+              <span *ngIf="col.type==='bool'" class="badge" [class.badge-ok]="row[col.key as keyof typeof row]" [class.badge-err]="!row[col.key as keyof typeof row]">
+                {{ row[col.key as keyof typeof row] ? 'Yes' : 'No' }}
+              </span>
+              <span *ngIf="col.key==='salary'" style="color:var(--ok);font-weight:700">₹{{ row.salary | number }}</span>
+              <span *ngIf="col.type!=='bool'&&col.key!=='salary'">{{ row[col.key as keyof typeof row] }}</span>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:12px;font-size:11px;color:var(--t3)">{{ displayed.length }} of {{ rows.length }} rows · Double-click to edit</div>
+</div>

@@ -1,0 +1,53 @@
+<div class="card">
+  <h2 class="card-title">📊 Real-Time Metrics Dashboard</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, Datadog, Intuit.</strong> SVG sparklines, thresholds, pause/resume.</p>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-sm" [class.btn-success]="paused" [class.btn-danger]="!paused" (click)="togglePause()">
+      {{ paused ? '▶ Resume' : '⏸ Pause' }}
+    </button>
+    <div class="window-btns">
+      <button *ngFor="let w of [30,60,120]"
+        class="btn btn-sm" [class.btn-primary]="windowSize===w" [class.btn-ghost]="windowSize!==w"
+        (click)="setWindow(w)">{{ w }}s</button>
+    </div>
+    <div class="live-indicator" *ngIf="!paused">
+      <span class="spinner" style="width:12px;height:12px;border-width:1.5px"></span> Live
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert-list" *ngIf="alerts.length">
+    <div class="alert-item" *ngFor="let a of alerts.slice(0,3)">{{ a }}</div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="metrics-grid">
+    <div class="metric-card" *ngFor="let m of metrics" [class.alert]="isAlert(m)">
+      <div class="metric-header">
+        <span class="metric-label">{{ m.label }}</span>
+        <span class="badge badge-err" *ngIf="isAlert(m)">Alert</span>
+      </div>
+      <div class="metric-value" [style.color]="m.color">
+        {{ getCurrent(m.key).toFixed(1) }}<span class="metric-unit">{{ m.unit }}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"
+          [style.width]="getBarWidth(m)"
+          [style.background]="isAlert(m) ? 'var(--err)' : m.color">
+        </div>
+      </div>
+      <svg width="200" height="50" style="display:block;margin-top:8px">
+        <defs>
+          <linearGradient [id]="'grad-'+m.key" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" [attr.stop-color]="m.color" stop-opacity="0.4"/>
+            <stop offset="100%" [attr.stop-color]="m.color" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path [attr.d]="getSparklineArea(m.key,m)" [attr.fill]="'url(#grad-'+m.key+')'"/>
+        <polyline [attr.points]="getSparklinePoints(m.key,m)" fill="none" [attr.stroke]="m.color" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>

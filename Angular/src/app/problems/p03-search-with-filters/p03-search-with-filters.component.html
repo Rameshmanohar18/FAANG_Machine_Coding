@@ -1,0 +1,70 @@
+<div class="card">
+  <h2 class="card-title">🔍 Product Search + Filters</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Amazon, Flipkart, Intuit.</strong> Debounced search, multi-select filters, sort.</p>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="form-row">
+        <label class="label">Search</label>
+        <input class="input" placeholder="Search products..." [value]="search" (input)="onSearchChange($any($event.target).value)" />
+      </div>
+
+      <div style="margin-bottom:20px">
+        <div class="label" style="margin-bottom:8px">Category</div>
+        <label class="cat-item" *ngFor="let cat of categories" [class.active]="selectedCategories.includes(cat)">
+          <input type="checkbox" [checked]="selectedCategories.includes(cat)" (change)="toggleCategory(cat)" />
+          {{ cat }}
+        </label>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <div class="label" style="margin-bottom:8px">Max Price: <span style="color:var(--a2)">₹{{ maxPrice | number }}</span></div>
+        <input type="range" [min]="0" [max]="maxPriceLimit" step="1000" [(ngModel)]="maxPrice" style="width:100%;accent-color:var(--a)" />
+      </div>
+
+      <div style="margin-bottom:20px">
+        <div class="label" style="margin-bottom:8px">Min Rating</div>
+        <div class="rating-btns">
+          <button *ngFor="let r of [0,3,4,4.5]"
+            class="btn btn-sm"
+            [class.btn-warn]="minRating === r"
+            [class.btn-ghost]="minRating !== r"
+            (click)="minRating = r">{{ r === 0 ? 'All' : r + '+' }}</button>
+        </div>
+      </div>
+
+      <button *ngIf="hasFilters" class="btn btn-danger btn-sm" style="width:100%" (click)="clearAll()">✕ Clear All</button>
+    </aside>
+
+    <!-- Results -->
+    <div class="results">
+      <div class="results-header">
+        <span style="color:var(--t2);font-size:13px"><strong style="color:var(--a2)">{{ results.length }}</strong> results</span>
+        <div class="sort-btns">
+          <button *ngFor="let s of ['name','price','rating']"
+            class="btn btn-sm"
+            [class.btn-primary]="sortBy === s"
+            [class.btn-ghost]="sortBy !== s"
+            (click)="setSort(s as any)">
+            {{ s }} {{ sortBy === s ? (sortDir === 'asc' ? '↑' : '↓') : '' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" *ngFor="let p of results">
+          <div class="product-cat">{{ p.category }}</div>
+          <div class="product-name">{{ p.name }}</div>
+          <div class="product-brand">{{ p.brand }}</div>
+          <div class="product-footer">
+            <span class="product-price">₹{{ p.price | number }}</span>
+            <span class="product-rating">★ {{ p.rating }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty" *ngIf="results.length === 0">No products match your filters.</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="card">
+  <h2 class="card-title">⏱ Timer + Stopwatch</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Google, Amazon, Razorpay.</strong> requestAnimationFrame + Date.now() for drift-free timing.</p>
+
+  <div class="timer-layout">
+    <!-- Stopwatch -->
+    <div class="panel">
+      <div class="label" style="margin-bottom:16px">⏱ Stopwatch</div>
+      <div class="big-time" [style.color]="swRunning?'var(--ok)':'var(--t1)'">{{ formatTime(swElapsed) }}</div>
+      <div class="btn-row" style="margin-bottom:20px">
+        <button *ngIf="!swRunning" class="btn btn-success" (click)="swStart_()">▶ Start</button>
+        <button *ngIf="swRunning"  class="btn btn-warn"    (click)="swPause()">⏸ Pause</button>
+        <button class="btn btn-ghost" [disabled]="!swRunning" (click)="swLap()">🏁 Lap</button>
+        <button class="btn btn-danger btn-sm" (click)="swReset()">↺</button>
+      </div>
+
+      <div class="lap-list" *ngIf="swLaps.length">
+        <div class="lap-item" *ngFor="let lap of swLaps.slice().reverse(); let ri=index"
+          [style.color]="swLaps.length>1&&getLapDiff(swLaps.length-1-ri)===swMinLap?'var(--ok)':swLaps.length>1&&getLapDiff(swLaps.length-1-ri)===swMaxLap?'var(--err)':'var(--t2)'">
+          <span>Lap {{ swLaps.length - ri }} {{ swLaps.length>1&&getLapDiff(swLaps.length-1-ri)===swMinLap?'🏆':swLaps.length>1&&getLapDiff(swLaps.length-1-ri)===swMaxLap?'🐢':'' }}</span>
+          <span class="mono">{{ formatTime(getLapDiff(swLaps.length-1-ri)) }}</span>
+          <span class="mono" style="color:var(--t3)">{{ formatTime(lap) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Countdown -->
+    <div class="panel">
+      <div class="label" style="margin-bottom:16px">⏳ Countdown</div>
+      <div class="form-row" style="margin-bottom:16px">
+        <label class="label">Duration (seconds)</label>
+        <input class="input" type="number" min="1" max="3600" [(ngModel)]="cdDuration" [disabled]="cdRunning" (change)="onDurationChange()" />
+      </div>
+
+      <div style="text-align:center;margin-bottom:16px">
+        <svg width="140" height="140" style="display:block;margin:0 auto">
+          <circle cx="70" cy="70" r="60" fill="none" stroke="var(--gb)" stroke-width="8"/>
+          <circle cx="70" cy="70" r="60" fill="none" [attr.stroke]="cdColor" stroke-width="8"
+            stroke-linecap="round" [attr.stroke-dasharray]="cdCircum" [attr.stroke-dashoffset]="cdOffset"
+            transform="rotate(-90 70 70)" style="transition:stroke-dashoffset .1s linear,stroke .3s"/>
+          <text x="70" y="70" text-anchor="middle" dominant-baseline="middle"
+            [attr.fill]="cdFinished?'var(--err)':'var(--t1)'" style="font-family:var(--mono);font-size:22px;font-weight:800">
+            {{ formatTime(cdRemaining) }}
+          </text>
+        </svg>
+      </div>
+
+      <div *ngIf="cdFinished" style="text-align:center;color:var(--err);font-weight:700;margin-bottom:12px;animation:pulse 1s ease infinite">🔔 Time's up!</div>
+
+      <div class="btn-row">
+        <button *ngIf="!cdRunning" class="btn btn-success" [disabled]="cdRemaining===0" (click)="cdStart()">▶ Start</button>
+        <button *ngIf="cdRunning"  class="btn btn-warn" (click)="cdPause()">⏸ Pause</button>
+        <button class="btn btn-danger btn-sm" (click)="cdReset()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+</div>

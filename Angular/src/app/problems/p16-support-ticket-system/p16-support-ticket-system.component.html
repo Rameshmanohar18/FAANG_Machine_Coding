@@ -1,0 +1,94 @@
+<div class="card">
+  <h2 class="card-title">🎫 IT Support Ticket System</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, VMware, Broadcom.</strong> SLA timers, bulk ops, comment threads.</p>
+
+  <div class="summary-grid">
+    <div class="s-card"><div style="font-size:32px;font-weight:800;color:var(--err)">{{summary.open}}</div><div class="label">Open</div></div>
+    <div class="s-card"><div style="font-size:32px;font-weight:800;color:var(--warn)">{{summary.inProgress}}</div><div class="label">In Progress</div></div>
+    <div class="s-card"><div style="font-size:32px;font-weight:800;color:var(--ok)">{{summary.resolved}}</div><div class="label">Resolved</div></div>
+    <div class="s-card"><div style="font-size:32px;font-weight:800;color:var(--err)">{{summary.p1}}</div><div class="label">P1 Active</div></div>
+  </div>
+
+  <div class="layout">
+    <div class="form-panel">
+      <div class="label" style="margin-bottom:12px">New Ticket</div>
+      <div class="sub-card">
+        <input class="input" placeholder="Title..." [(ngModel)]="form.title" style="margin-bottom:8px" />
+        <select class="select" [(ngModel)]="form.category" style="margin-bottom:8px"><option *ngFor="let c of categories" [value]="c">{{c}}</option></select>
+        <select class="select" [(ngModel)]="form.priority" style="margin-bottom:8px">
+          <option value="P1">P1 — Critical</option><option value="P2">P2 — High</option><option value="P3">P3 — Medium</option><option value="P4">P4 — Low</option>
+        </select>
+        <textarea class="textarea" placeholder="Description..." [(ngModel)]="form.description" style="min-height:70px;margin-bottom:8px"></textarea>
+        <button class="btn btn-primary" style="width:100%" (click)="submit()">Create Ticket</button>
+      </div>
+    </div>
+
+    <div class="ticket-list">
+      <div class="filter-row">
+        <select class="select" style="width:auto" [(ngModel)]="filterStatus">
+          <option value="All">All Status</option><option *ngFor="let s of statuses" [value]="s">{{s}}</option>
+        </select>
+        <select class="select" style="width:auto" [(ngModel)]="filterPriority">
+          <option value="All">All Priority</option><option value="P1">P1</option><option value="P2">P2</option><option value="P3">P3</option><option value="P4">P4</option>
+        </select>
+        <select class="select" style="width:auto" [(ngModel)]="filterAssignee">
+          <option value="All">All Assignees</option><option *ngFor="let a of agents" [value]="a">{{a}}</option>
+        </select>
+      </div>
+
+      <div class="bulk-bar" *ngIf="bulkSelected.length">
+        <span style="color:var(--a2);font-weight:700">{{bulkSelected.length}} selected</span>
+        <select class="select" style="width:auto" [(ngModel)]="bulkAssignee"><option *ngFor="let a of agents" [value]="a">{{a}}</option></select>
+        <button class="btn btn-primary btn-sm" (click)="bulkAction('assign')">Assign</button>
+        <button class="btn btn-warn btn-sm" (click)="bulkAction('close')">Close</button>
+        <button class="btn btn-danger btn-sm" (click)="bulkAction('delete')">Delete</button>
+        <button class="btn btn-ghost btn-sm" (click)="bulkSelected=[]">Cancel</button>
+      </div>
+
+      <div class="ticket-card" *ngFor="let t of filtered"
+        [style.border-left-color]="prioColors[t.priority]"
+        [class.active]="selected===t.id">
+        <div class="ticket-row">
+          <input type="checkbox" [checked]="bulkSelected.includes(t.id)" (change)="toggleBulk(t.id); $event.stopPropagation()" style="accent-color:var(--a2)" />
+          <div style="flex:1;cursor:pointer" (click)="toggleSelect(t.id)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-weight:700;color:var(--t1);font-size:13px">{{t.title}}</span>
+              <div style="display:flex;gap:8px">
+                <span class="badge" [style.color]="prioColors[t.priority]">{{t.priority}}</span>
+                <span class="badge" [style.color]="statusColors[t.status]">{{t.status}}</span>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--t3);margin-bottom:8px">{{t.id}} · {{t.category}} · 👤 {{t.assignee}} · 💬 {{t.comments.length}}</div>
+            <div *ngIf="t.status!=='Closed'&&t.status!=='Resolved'" style="font-size:11px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:2px" [style.color]="slaBreached(t)?'var(--err)':slaPct(t)>75?'var(--warn)':'var(--t3)'">
+                <span>SLA</span><span>{{slaRemaining(t)}}</span>
+              </div>
+              <div style="height:3px;background:var(--gb);border-radius:2px;overflow:hidden">
+                <div [style.width]="slaPct(t)+'%'" [style.background]="slaColor(t)" style="height:100%;transition:width 1s linear"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="selected===t.id" class="ticket-detail" (click)="$event.stopPropagation()">
+          <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+            <select class="select" style="width:auto" [value]="t.status" (change)="update(t.id,{status:$any($event.target).value})">
+              <option *ngFor="let s of statuses" [value]="s">{{s}}</option>
+            </select>
+            <select class="select" style="width:auto" [value]="t.assignee" (change)="update(t.id,{assignee:$any($event.target).value})">
+              <option *ngFor="let a of agents" [value]="a">{{a}}</option>
+            </select>
+          </div>
+          <div class="comment-item" *ngFor="let c of t.comments">
+            <span style="color:var(--a2);font-weight:700">{{c.by}}</span> <span style="color:var(--t3)">{{c.at}}</span>
+            <div>{{c.text}}</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input class="input" placeholder="Add comment..." [(ngModel)]="comment" (keydown.enter)="addComment(t.id)" />
+            <button class="btn btn-primary btn-sm" (click)="addComment(t.id)">Post</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

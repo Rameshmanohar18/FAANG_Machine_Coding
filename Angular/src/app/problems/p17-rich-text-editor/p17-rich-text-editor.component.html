@@ -1,0 +1,31 @@
+<div class="card">
+  <h2 class="card-title">📝 Rich Text Editor</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Intuit, ServiceNow, VMware.</strong> contentEditable + execCommand. No library.</p>
+  <div class="editor-shell">
+    <div class="toolbar">
+      <ng-container *ngFor="let group of toolGroups">
+        <div class="group">
+          <button *ngFor="let item of group.items" [title]="item.title" [style]="item.style"
+            (mousedown)="$event.preventDefault(); exec(item.cmd, item.val||null)">{{item.icon}}</button>
+        </div>
+      </ng-container>
+      <div class="group">
+        <span style="font-size:11px;color:var(--t3)">A</span>
+        <button *ngFor="let c of colors" class="color-dot" [style.background]="c" (mousedown)="$event.preventDefault();exec('foreColor',c)"></button>
+      </div>
+      <button class="btn btn-ghost btn-sm" (click)="exportHTML()">⬇ HTML</button>
+      <button class="btn btn-ghost btn-sm" (click)="showHtml=!showHtml">{{showHtml?'Editor':'</>'}}</button>
+    </div>
+
+    <div class="editor-area" *ngIf="!showHtml" style="position:relative">
+      <div *ngIf="isEmpty" class="placeholder">Start typing your document...</div>
+      <div #editor contenteditable="true" class="editor-content" (input)="updateStats()" (keyup)="updateStats()"></div>
+    </div>
+    <textarea *ngIf="showHtml" [value]="html" readonly class="html-view"></textarea>
+
+    <div class="status-bar">
+      <span>{{words}} words</span><span>{{chars}} chars</span>
+      <span style="margin-left:auto">contentEditable + execCommand</span>
+    </div>
+  </div>
+</div>

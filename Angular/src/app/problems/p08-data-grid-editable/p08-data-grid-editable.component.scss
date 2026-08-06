@@ -1,0 +1,4 @@
+.toolbar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+tr.selected td { background:var(--abg); }
+.sort-btn { background:none; border:none; cursor:pointer; color:var(--t2); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.08em; &.active{color:var(--a2);} }
+.filter-input { background:var(--glass); border:1px solid var(--gb); border-radius:4px; padding:3px 6px; font-size:11px; color:var(--t1); outline:none; width:100%; }

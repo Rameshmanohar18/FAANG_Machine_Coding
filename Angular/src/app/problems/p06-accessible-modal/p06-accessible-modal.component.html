@@ -1,0 +1,43 @@
+<div class="card">
+  <h2 class="card-title">♿ Accessible Modal (WCAG 2.1 AA)</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Google, Meta, Microsoft.</strong> Focus trap, Escape, aria attrs, scroll lock.</p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+    <button #btn1 class="btn btn-primary" (click)="openModal1()" aria-haspopup="dialog">Open Info Modal</button>
+    <button #btn2 class="btn btn-success" (click)="openModal2()" aria-haspopup="dialog">Open Form Modal</button>
+  </div>
+
+  <div class="checklist">
+    <div class="label" style="margin-bottom:12px">Accessibility Features</div>
+    <div class="check-item" *ngFor="let f of features">✅ {{ f }}</div>
+  </div>
+
+  <!-- Modal 1 -->
+  <div class="overlay" *ngIf="modal1Open" (click)="$event.target===$event.currentTarget && closeModal1()">
+    <div #modal1Ref class="modal" role="dialog" aria-modal="true" aria-labelledby="m1-title" aria-describedby="m1-desc"
+      (keydown)="trapFocus($event, modal1Ref, closeModal1.bind(this))">
+      <h2 id="m1-title" style="margin-bottom:12px">ℹ️ Information</h2>
+      <p id="m1-desc" style="margin-bottom:24px">This modal is fully accessible. Tab stays inside. Press Esc to close.</p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" (click)="closeModal1()">Cancel</button>
+        <button class="btn btn-primary" (click)="closeModal1()">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="overlay" *ngIf="modal2Open" (click)="$event.target===$event.currentTarget && closeModal2()">
+    <div #modal2Ref class="modal" role="dialog" aria-modal="true" aria-labelledby="m2-title" aria-describedby="m2-desc"
+      (keydown)="trapFocus($event, modal2Ref, closeModal2.bind(this))">
+      <h2 id="m2-title" style="margin-bottom:12px">📝 Enter Your Name</h2>
+      <div id="m2-desc" class="form-row">
+        <label class="label" for="modal-name">Full Name</label>
+        <input id="modal-name" class="input" placeholder="Enter name..." [(ngModel)]="name" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" (click)="closeModal2()">Cancel</button>
+        <button class="btn btn-success" (click)="closeModal2()">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>

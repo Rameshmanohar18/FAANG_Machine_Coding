@@ -1,0 +1,14 @@
+.checklist { background:var(--glass2); border:1px solid var(--gb); border-radius:8px; padding:16px; }
+.check-item { font-size:13px; color:var(--t2); margin-bottom:4px; }
+.overlay {
+  position:fixed; inset:0; background:rgba(7,9,26,.8); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center; z-index:9999; padding:16px;
+  animation:fadeIn .2s ease;
+}
+.modal {
+  background:rgba(13,16,37,.95); backdrop-filter:blur(28px);
+  border:1px solid var(--gb2); border-radius:16px; padding:32px;
+  width:100%; max-width:500px; box-shadow:var(--sh3),var(--shg);
+  animation:slideUp .25s ease; outline:none;
+}
+.modal-footer { display:flex; justify-content:flex-end; gap:12px; margin-top:24px; }

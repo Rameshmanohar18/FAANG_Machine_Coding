@@ -1,0 +1,49 @@
+<div class="card">
+  <h2 class="card-title">📋 Trello Board (Native DnD)</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Atlassian, ServiceNow.</strong> Native HTML5 drag-and-drop. No library.</p>
+
+  <div class="board">
+    <div
+      class="column"
+      *ngFor="let col of cols"
+      [class.drag-over]="dragOver === col"
+      (dragover)="onDragOver($event, col)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop(col)"
+    >
+      <div class="col-header">
+        <span class="col-title" [style.color]="colColors[col]">{{ col }}</span>
+        <span class="badge badge-a">{{ board[col].length }}</span>
+      </div>
+
+      <div class="cards-area">
+        <div
+          class="kanban-card"
+          *ngFor="let card of board[col]"
+          draggable="true"
+          [style.border-left-color]="priorityColors[card.priority]"
+          (dragstart)="onDragStart(col, card.id)"
+        >
+          <span class="card-text">{{ card.text }}</span>
+          <button class="del-btn" (click)="deleteCard(col, card.id)">✕</button>
+        </div>
+      </div>
+
+      <input
+        class="input"
+        placeholder="Add a card..."
+        [(ngModel)]="inputs[col]"
+        (keydown)="onKeyDown($event, col)"
+        style="margin-bottom:8px"
+      />
+      <div class="col-footer">
+        <select class="select" [(ngModel)]="priorities[col]" style="flex:1">
+          <option value="high">🔴 High</option>
+          <option value="med">🟡 Med</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <button class="btn btn-primary btn-sm" (click)="addCard(col)">+</button>
+      </div>
+    </div>
+  </div>
+</div>

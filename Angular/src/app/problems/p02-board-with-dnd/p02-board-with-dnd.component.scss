@@ -1,0 +1,20 @@
+.board { display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; }
+.column {
+  min-width:220px; flex:0 0 220px;
+  background:var(--glass); border:1px solid var(--gb);
+  border-radius:12px; padding:16px; transition:all var(--tr);
+  &.drag-over { background:rgba(124,58,237,.12); border-color:var(--a); }
+}
+.col-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.col-title  { font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
+.cards-area { display:flex; flex-direction:column; gap:8px; min-height:60px; margin-bottom:16px; }
+.kanban-card {
+  background:var(--glass2); border:1px solid var(--gb); border-left:3px solid;
+  border-radius:8px; padding:10px 12px; cursor:grab;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  transition:all var(--tr);
+  &:hover { border-color:var(--gb2); }
+}
+.card-text { font-size:13px; color:var(--t1); flex:1; }
+.del-btn   { background:none; border:none; color:var(--t3); cursor:pointer; font-size:14px; padding:0 0 0 8px; }
+.col-footer { display:flex; gap:8px; }

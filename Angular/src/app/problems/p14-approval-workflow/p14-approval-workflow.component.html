@@ -1,0 +1,73 @@
+<div class="card">
+  <h2 class="card-title">✅ Multi-Level Approval Workflow</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, VMware, JP Morgan.</strong> Dynamic chain by amount, audit trail.</p>
+
+  <!-- Toast -->
+  <div class="toast-container">
+    <div class="toast" *ngFor="let n of notifications">{{n.msg}}</div>
+  </div>
+
+  <div class="layout">
+    <!-- Form -->
+    <div class="form-panel">
+      <div class="label" style="margin-bottom:12px">New Request</div>
+      <div class="sub-card">
+        <div class="form-row"><label class="label">Title</label>
+          <input class="input" [(ngModel)]="form.title" />
+          <span class="err-msg" *ngIf="errors['title']">{{errors['title']}}</span></div>
+        <div class="form-row"><label class="label">Type</label>
+          <select class="select" [(ngModel)]="form.type"><option *ngFor="let t of reqTypes" [value]="t">{{t}}</option></select></div>
+        <div class="form-row"><label class="label">Amount (₹)</label>
+          <input class="input" type="number" [(ngModel)]="form.amount" />
+          <span class="err-msg" *ngIf="errors['amount']">{{errors['amount']}}</span></div>
+        <div class="form-row"><label class="label">Justification</label>
+          <textarea class="textarea" style="min-height:80px" [(ngModel)]="form.justification"></textarea>
+          <span class="err-msg" *ngIf="errors['justification']">{{errors['justification']}}</span></div>
+        <div class="chain-preview" *ngIf="previewChain">Approval chain: {{previewChain}}</div>
+        <button class="btn btn-primary" style="width:100%" (click)="submitRequest()">Submit Request</button>
+      </div>
+    </div>
+
+    <!-- Request List -->
+    <div class="req-list">
+      <div class="label" style="margin-bottom:12px">Requests ({{requests.length}})</div>
+      <div class="empty" *ngIf="!requests.length">No requests yet.</div>
+      <div class="req-card" *ngFor="let req of requests" [class.expanded]="selected===req.id" (click)="toggleSelect(req.id)">
+        <div class="req-header">
+          <span class="req-title">{{req.title}}</span>
+          <span class="badge" [class.badge-ok]="req.status==='approved'" [class.badge-err]="req.status==='rejected'" [class.badge-warn]="req.status==='pending'">{{req.status}}</span>
+        </div>
+        <div class="req-meta">{{req.type}} · <span style="color:var(--ok);font-weight:700">₹{{req.amount|number}}</span></div>
+        <div class="level-chain">
+          <ng-container *ngFor="let l of req.levels; let i=index">
+            <span *ngIf="i>0" style="color:var(--t3);font-size:10px">→</span>
+            <span class="level-badge"
+              [style.color]="l.status==='approved'?'var(--ok)':l.status==='rejected'?'var(--err)':l.color"
+              [style.background]="l.status==='approved'?'var(--ok-bg)':l.status==='rejected'?'var(--err-bg)':'var(--glass2)'">
+              {{l.role}} {{l.status==='approved'?'✓':l.status==='rejected'?'✗':'…'}}
+            </span>
+          </ng-container>
+        </div>
+        <!-- Action Panel -->
+        <div class="action-panel" *ngIf="selected===req.id && req.status==='pending'" (click)="$event.stopPropagation()">
+          <div class="label" style="margin-bottom:8px">Acting as: {{req.levels[req.currentLevel]?.role}}</div>
+          <textarea class="textarea" style="min-height:60px;margin-bottom:12px" placeholder="Comment (optional)..." [(ngModel)]="comment"></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-success" (click)="decide(req.id,'approved')">✅ Approve</button>
+            <button class="btn btn-danger" (click)="decide(req.id,'rejected')">❌ Reject</button>
+          </div>
+        </div>
+        <!-- Audit Trail -->
+        <div class="audit-trail" *ngIf="selected===req.id" (click)="$event.stopPropagation()">
+          <div class="label" style="margin-bottom:8px">Audit Trail</div>
+          <div class="audit-entry" *ngFor="let a of req.auditTrail">
+            <span style="color:var(--t3);min-width:60px">{{a.at}}</span>
+            <span style="color:var(--a2);font-weight:700">{{a.by}}</span>
+            <span>{{a.action}}</span>
+            <span *ngIf="a.comment" style="color:var(--t3)">"{{a.comment}}"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="card">
+  <h2 class="card-title">🔔 Notification Center</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Meta, Slack, ServiceNow.</strong> Bell badge, filter tabs, outside-click close.</p>
+
+  <div class="bell-wrapper">
+    <button class="bell-btn" (click)="open=!open" [attr.aria-expanded]="open" aria-haspopup="true">
+      🔔
+      <span class="badge-count" *ngIf="unreadCount>0">{{ unreadCount>9?'9+':unreadCount }}</span>
+    </button>
+
+    <div class="panel" *ngIf="open">
+      <div class="panel-header">
+        <span style="font-weight:700">Notifications <span class="badge badge-err" *ngIf="unreadCount">{{ unreadCount }}</span></span>
+        <button *ngIf="unreadCount" class="btn btn-ghost btn-sm" (click)="markAllRead()">Mark all read</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button *ngFor="let f of ['all','unread','mentions','system']"
+          class="tab-btn" [class.active]="filter===f" (click)="filter=f as any">{{ f }}</button>
+      </div>
+
+      <div class="notif-list">
+        <div class="empty-state" *ngIf="filtered.length===0">No notifications</div>
+        <div class="notif-item" *ngFor="let n of filtered" [class.unread]="!n.read">
+          <span class="notif-icon">{{ typeIcons[n.type] }}</span>
+          <div class="notif-body">
+            <div class="notif-head">
+              <span class="notif-title" [style.font-weight]="n.read?400:700">{{ n.title }}</span>
+              <span class="notif-time">{{ timeAgo(n.time) }}</span>
+            </div>
+            <div class="notif-text">{{ n.body }}</div>
+            <div class="notif-footer">
+              <span class="notif-type" [style.color]="typeColors[n.type]">{{ n.type }}</span>
+              <button *ngIf="!n.read" class="mark-read-btn" (click)="markRead(n.id)">Mark read</button>
+            </div>
+          </div>
+          <button class="del-btn" (click)="remove(n.id)">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

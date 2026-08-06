@@ -1,0 +1,80 @@
+<div class="card">
+  <h2 class="card-title">🏗 Dynamic Form Builder</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, Intuit, Salesforce.</strong> Schema-driven form with validation.</p>
+
+  <div class="layout">
+    <!-- Builder -->
+    <div class="builder">
+      <div class="label" style="margin-bottom:12px">Add Field Type</div>
+      <div class="type-btns">
+        <button *ngFor="let t of fieldTypes" class="btn btn-ghost btn-sm" (click)="addField(t)">+ {{ t }}</button>
+      </div>
+
+      <div class="field-config" *ngFor="let field of fields; let idx = index">
+        <div class="field-header">
+          <input class="label-input" [value]="field.label" (input)="updateLabel(field.id, $any($event.target).value)" />
+          <span class="badge badge-a">{{ field.type }}</span>
+          <button class="btn btn-ghost btn-sm" (click)="moveField(idx,-1)" [disabled]="idx===0">↑</button>
+          <button class="btn btn-ghost btn-sm" (click)="moveField(idx,1)" [disabled]="idx===fields.length-1">↓</button>
+          <button class="btn btn-danger btn-sm" (click)="removeField(field.id)">✕</button>
+        </div>
+        <div class="field-opts">
+          <label class="opt-label">
+            <input type="checkbox" [checked]="field.required" (change)="updateRequired(field.id, $any($event.target).checked)" style="accent-color:var(--a2)" />
+            Required
+          </label>
+          <label *ngIf="['text','email','textarea'].includes(field.type)" class="opt-label">
+            Min length:
+            <input type="number" [value]="field.minLen" (input)="updateMinLen(field.id, +$any($event.target).value)"
+              class="mini-input" min="0" max="100" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="preview">
+      <div class="label" style="margin-bottom:12px">Form Preview</div>
+
+      <div class="form-row" *ngFor="let field of fields">
+        <label class="label">{{ field.label }}<span *ngIf="field.required" style="color:var(--err);margin-left:4px">*</span></label>
+
+        <textarea *ngIf="field.type==='textarea'" class="textarea"
+          [class.error]="errors[field.id]"
+          [value]="getValue(field)"
+          (input)="onChange(field.id, $any($event.target).value)"
+          (blur)="onBlur(field.id)"></textarea>
+
+        <select *ngIf="field.type==='select'" class="select"
+          [class.error]="errors[field.id]"
+          [value]="getValue(field)"
+          (change)="onChange(field.id, $any($event.target).value)"
+          (blur)="onBlur(field.id)">
+          <option value="">Select...</option>
+          <option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</option>
+        </select>
+
+        <label *ngIf="field.type==='checkbox'" class="check-label">
+          <input type="checkbox" [checked]="getValue(field)"
+            (change)="onChange(field.id, $any($event.target).checked)" style="accent-color:var(--a2);width:16px;height:16px" />
+          Yes
+        </label>
+
+        <input *ngIf="!['textarea','select','checkbox'].includes(field.type)"
+          class="input" [class.error]="errors[field.id]"
+          [type]="field.type" [value]="getValue(field)"
+          (input)="onChange(field.id, $any($event.target).value)"
+          (blur)="onBlur(field.id)" />
+
+        <span class="err-msg" *ngIf="errors[field.id]">⚠ {{ errors[field.id] }}</span>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%" (click)="handleSubmit()">Submit Form</button>
+
+      <div class="success-box" *ngIf="submitted">
+        <div style="color:var(--ok);font-weight:700;margin-bottom:8px">✅ Submitted!</div>
+        <pre>{{ getSubmittedJson() }}</pre>
+      </div>
+    </div>
+  </div>
+</div>

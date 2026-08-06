@@ -1,0 +1,29 @@
+<div class="card">
+  <h2 class="card-title">🃏 Memory Card Game</h2>
+  <p style="margin-bottom:20px"><strong>Asked at Google, Meta.</strong> Flip pairs, locked state prevents rapid mis-clicks.</p>
+
+  <div class="controls">
+    <div class="mode-btns">
+      <button class="btn btn-sm" [class.btn-primary]="pairs===8" [class.btn-ghost]="pairs!==8" (click)="newGame(8)">4×4</button>
+      <button class="btn btn-sm" [class.btn-primary]="pairs===12" [class.btn-ghost]="pairs!==12" (click)="newGame(12)">6×4</button>
+    </div>
+    <button class="btn btn-danger btn-sm" (click)="newGame()">↺ New Game</button>
+    <div class="stats">
+      <div class="stat"><div class="stat-lbl">Moves</div><div class="stat-val" style="color:var(--a2)">{{moves}}</div></div>
+      <div class="stat"><div class="stat-lbl">Matches</div><div class="stat-val" style="color:var(--ok)">{{matches}}/{{pairs}}</div></div>
+      <div class="stat"><div class="stat-lbl">Time</div><div class="stat-val" style="color:var(--warn)">{{elapsed}}s</div></div>
+    </div>
+  </div>
+
+  <div class="win-banner" *ngIf="won">🎉 You won in {{moves}} moves and {{elapsed}}s!</div>
+
+  <div class="grid" [style.grid-template-columns]="'repeat('+cols+',1fr)'">
+    <div class="game-card"
+      *ngFor="let card of cards"
+      [class.flipped]="card.flipped||card.matched"
+      [class.matched]="card.matched"
+      (click)="flip(card.id)">
+      <div class="card-face">{{ card.flipped||card.matched ? card.emoji : '❓' }}</div>
+    </div>
+  </div>
+</div>

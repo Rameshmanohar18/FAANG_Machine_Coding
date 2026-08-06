@@ -1,0 +1,16 @@
+.controls { display:flex; gap:12px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
+.window-btns { display:flex; gap:4px; }
+.live-indicator { display:flex; align-items:center; gap:8px; color:var(--t2); font-size:11px; }
+.alert-list { margin-bottom:20px; display:flex; flex-direction:column; gap:4px; }
+.alert-item { background:var(--err-bg); border:1px solid rgba(239,68,68,.3); border-radius:4px; padding:6px 12px; font-size:11px; color:var(--err); }
+.metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.metric-card {
+  background:var(--glass2); border:1px solid var(--gb); border-radius:8px; padding:16px; transition:border-color var(--tr);
+  &.alert { border-color:rgba(239,68,68,.4); }
+}
+.metric-header { display:flex; justify-content:space-between; margin-bottom:8px; }
+.metric-label  { font-size:11px; font-weight:700; color:var(--t3); text-transform:uppercase; letter-spacing:.08em; }
+.metric-value  { font-size:32px; font-weight:800; margin-bottom:12px; }
+.metric-unit   { font-size:13px; color:var(--t3); margin-left:4px; }
+.progress-bar  { height:4px; background:var(--gb); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+.progress-fill { height:100%; border-radius:2px; transition:width .5s ease; }

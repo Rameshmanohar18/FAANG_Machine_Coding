@@ -1,0 +1,20 @@
+.bell-wrapper { position:relative; display:inline-block; }
+.bell-btn { background:var(--glass2); border:1px solid var(--gb); border-radius:8px; padding:8px 12px; cursor:pointer; font-size:20px; position:relative; }
+.badge-count { position:absolute; top:4px; right:4px; background:var(--err); color:#fff; border-radius:9999px; font-size:10px; font-weight:800; min-width:18px; height:18px; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+.panel { position:absolute; top:calc(100% + 8px); right:0; width:380px; max-height:520px; background:rgba(13,16,37,.97); backdrop-filter:blur(24px); border:1px solid var(--gb2); border-radius:12px; box-shadow:var(--sh3); z-index:200; display:flex; flex-direction:column; animation:slideUp .2s ease; }
+.panel-header { padding:16px 20px; border-bottom:1px solid var(--gb); display:flex; justify-content:space-between; align-items:center; }
+.filter-tabs { display:flex; border-bottom:1px solid var(--gb); padding:0 12px; }
+.tab-btn { padding:8px 12px; background:none; border:none; cursor:pointer; font-family:var(--font); font-size:11px; color:var(--t3); border-bottom:2px solid transparent; margin-bottom:-1px; text-transform:capitalize; transition:all var(--tr); &.active{color:var(--a2);border-bottom-color:var(--a2);font-weight:700;} }
+.notif-list { overflow-y:auto; flex:1; }
+.empty-state { padding:32px; text-align:center; color:var(--t3); font-size:13px; }
+.notif-item { padding:12px 20px; border-bottom:1px solid var(--gb); display:flex; gap:12px; align-items:flex-start; background:transparent; transition:background var(--tr); &.unread{background:rgba(124,58,237,.06);} }
+.notif-icon { font-size:20px; flex-shrink:0; }
+.notif-body { flex:1; min-width:0; }
+.notif-head { display:flex; justify-content:space-between; margin-bottom:2px; }
+.notif-title { font-size:13px; color:var(--t1); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:75%; }
+.notif-time  { font-size:11px; color:var(--t3); flex-shrink:0; }
+.notif-text  { font-size:11px; color:var(--t2); margin-bottom:8px; }
+.notif-footer{ display:flex; gap:8px; align-items:center; }
+.notif-type  { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.mark-read-btn{ background:none; border:none; cursor:pointer; color:var(--a2); font-size:11px; padding:0; }
+.del-btn { background:none; border:none; cursor:pointer; color:var(--t3); font-size:14px; padding:0; flex-shrink:0; }

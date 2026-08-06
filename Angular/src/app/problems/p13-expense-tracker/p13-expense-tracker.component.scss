@@ -1,0 +1,14 @@
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.summary-card{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px}
+.summary-val{font-size:24px;font-weight:800;margin-top:4px}
+.layout{display:flex;gap:24px;flex-wrap:wrap}
+.sidebar{min-width:260px;flex:0 0 260px}
+.sub-card{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px}
+.type-toggle{display:flex;gap:8px;margin-bottom:12px}
+.budget-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.progress-bar{height:6px;background:var(--gb);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.txn-list{flex:1;min-width:0}
+.filter-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.txn-item{display:flex;align-items:center;gap:12px;background:var(--glass2);border:1px solid var(--gb);border-left:3px solid;border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.err-msg{color:var(--err);font-size:11px;margin-top:4px;display:block}
