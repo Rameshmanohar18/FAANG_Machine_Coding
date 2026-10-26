@@ -1,0 +1,55 @@
+﻿<div class="card">
+  <h2 class="card-title">📅 Calendar Scheduler</h2>
+  <p style="margin-bottom:20px"><strong>Asked at ServiceNow, VMware, Intuit.</strong> Monthly grid, event types, day panel.</p>
+  <div class="layout">
+    <!-- Calendar -->
+    <div class="cal-panel">
+      <div class="cal-header">
+        <button class="btn btn-ghost btn-sm" (click)="prevMonth()">←</button>
+        <h3 style="margin:0">{{monthLabel}}</h3>
+        <button class="btn btn-ghost btn-sm" (click)="nextMonth()">→</button>
+      </div>
+      <div class="day-headers"><div *ngFor="let d of days" class="day-hdr">{{d}}</div></div>
+      <div class="cal-grid">
+        <div *ngFor="let cell of cells; let i=index">
+          <div *ngIf="cell" class="cal-cell"
+            [class.today]="isToday(cell)"
+            [class.sel]="isSelected(cell)"
+            (click)="selectDay(cell)">
+            <div class="cell-num">{{cell}}</div>
+            <div class="dots">
+              <span *ngFor="let e of eventsForDay(dayStr(cell)).slice(0,3)" class="dot" [style.background]="e.color"></span>
+              <span *ngIf="eventsForDay(dayStr(cell)).length>3" class="more-dot">+{{eventsForDay(dayStr(cell)).length-3}}</span>
+            </div>
+          </div>
+          <div *ngIf="!cell"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Day Panel -->
+    <div class="day-panel">
+      <ng-container *ngIf="selected; else noday">
+        <div class="label" style="margin-bottom:12px">{{formatSelectedDate()}}</div>
+        <div class="add-event-form">
+          <input class="input" placeholder="Event title..." [(ngModel)]="form.title" (keydown.enter)="addEvent()" style="margin-bottom:8px" />
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <select class="select" [(ngModel)]="form.type"><option *ngFor="let t of eventTypes" [value]="t">{{t}}</option></select>
+            <input class="input" type="time" [(ngModel)]="form.time" />
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%" (click)="addEvent()">+ Add Event</button>
+        </div>
+        <div *ngIf="eventsForDay(selected).length===0" class="empty-day">No events</div>
+        <div class="event-item" *ngFor="let e of eventsForDay(selected)" [style.border-left-color]="e.color">
+          <div>
+            <div style="font-weight:600;font-size:13px">{{evTypeMeta[e.type].icon}} {{e.title}}</div>
+            <div *ngIf="e.time" style="font-size:11px;color:var(--t3)">{{e.time}}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" (click)="deleteEvent(e.id)">✕</button>
+        </div>
+      </ng-container>
+      <ng-template #noday>
+        <div class="empty-day" style="padding:40px">Click a day to view or add events</div>
+      </ng-template>
+    </div>
+  </div>
+</div>

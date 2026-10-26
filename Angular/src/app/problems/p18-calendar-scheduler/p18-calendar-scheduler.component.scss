@@ -1,0 +1,15 @@
+﻿.layout{display:flex;gap:24px;flex-wrap:wrap}
+.cal-panel{flex:1;min-width:300px}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.day-headers{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
+.day-hdr{text-align:center;font-size:11px;font-weight:700;color:var(--t3);padding:4px;text-transform:uppercase;letter-spacing:.06em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-cell{min-height:60px;padding:4px 8px;border-radius:4px;cursor:pointer;background:var(--glass);border:1px solid var(--gb);transition:all var(--tr);&.today{background:rgba(124,58,237,.08);border-color:var(--a);}&.sel{background:var(--abg);border-color:var(--a);}}
+.cell-num{font-size:13px;margin-bottom:2px;.today &{font-weight:800;color:var(--a2);}}
+.dots{display:flex;flex-wrap:wrap;gap:2px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.more-dot{font-size:9px;color:var(--t3)}
+.day-panel{min-width:240px;flex:0 0 240px}
+.add-event-form{background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px;margin-bottom:16px}
+.empty-day{color:var(--t3);font-size:13px;text-align:center;padding:20px}
+.event-item{background:var(--glass2);border:1px solid var(--gb);border-left:3px solid;border-radius:8px;padding:12px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}

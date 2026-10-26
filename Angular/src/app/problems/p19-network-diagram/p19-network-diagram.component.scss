@@ -1,0 +1,5 @@
+﻿.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.diagram-area{display:flex;gap:16px;flex-wrap:wrap}
+.diagram-area svg{flex:1;min-width:400px;border:1px solid var(--gb);border-radius:8px;background:var(--glass);overflow:hidden}
+.detail-panel{min-width:180px;flex:0 0 180px;background:var(--glass2);border:1px solid var(--gb);border-radius:8px;padding:16px}
+.detail-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;span:first-child{color:var(--t2)}}

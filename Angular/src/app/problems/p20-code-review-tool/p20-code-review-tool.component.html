@@ -1,0 +1,50 @@
+﻿<div class="card">
+  <h2 class="card-title">🔍 Code Review / Diff Viewer</h2>
+  <p style="margin-bottom:20px"><strong>Asked at VMware, Broadcom.</strong> Unified diff, inline comments, review decisions.</p>
+  <div class="stats-bar">
+    <span style="color:var(--ok);font-weight:700">+{{added}}</span>
+    <span style="color:var(--err);font-weight:700">-{{removed}}</span>
+    <span style="color:var(--t3)">{{totalComments}} comments</span>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button *ngFor="let r of ['approved','changes','comment']" class="btn btn-sm"
+        [class.btn-success]="review===r&&r==='approved'"
+        [class.btn-warn]="review===r&&r==='changes'"
+        [class.btn-primary]="review===r&&r==='comment'"
+        [class.btn-ghost]="review!==r"
+        (click)="review=review===r?null:r">
+        {{r==='approved'?'✅ Approve':r==='changes'?'🔄 Request Changes':'💬 Comment'}}
+      </button>
+    </div>
+  </div>
+  <div class="review-note" *ngIf="review">
+    <textarea class="textarea" style="min-height:70px;margin-bottom:12px" placeholder="Add review summary..." [(ngModel)]="reviewNote"></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" (click)="review=null">Submit Review</button>
+      <button class="btn btn-ghost btn-sm" (click)="review=null">Cancel</button>
+    </div>
+  </div>
+  <div class="diff-view">
+    <div class="diff-header"><span style="color:var(--a2);font-weight:700">utils/pricing.js</span><span style="color:var(--t3)"><span style="color:var(--ok)">+{{added}}</span> / <span style="color:var(--err)">-{{removed}}</span></span></div>
+    <div *ngFor="let line of diff">
+      <div class="diff-line" [style.background]="lineColors[line.type].bg" [style.border-left]="'3px solid '+lineColors[line.type].border">
+        <div class="ln" [style.color]="lineColors[line.type].num">{{line.oldLine||''}}</div>
+        <div class="ln" [style.color]="lineColors[line.type].num">{{line.newLine||''}}</div>
+        <div class="indicator" [style.color]="lineColors[line.type].num">{{line.type==='add'?'+':line.type==='remove'?'-':' '}}</div>
+        <div class="code-content">{{line.content}}</div>
+        <button class="comment-trigger" (click)="activeComment=activeComment===lineKey(line)?null:lineKey(line)">💬</button>
+      </div>
+      <div class="comment-input" *ngIf="activeComment===lineKey(line)">
+        <div style="display:flex;gap:8px">
+          <input class="input" style="font-size:11px" placeholder="Add a comment..." [(ngModel)]="newComments[lineKey(line)]" (keydown.enter)="addComment(lineKey(line))" autofocus />
+          <button class="btn btn-primary btn-sm" (click)="addComment(lineKey(line))">Post</button>
+          <button class="btn btn-ghost btn-sm" (click)="activeComment=null">✕</button>
+        </div>
+      </div>
+      <div class="existing-comment" *ngFor="let c of (comments[lineKey(line)]||[])">
+        <span style="color:var(--a2);font-weight:700;font-size:11px">{{c.by}}</span>
+        <span style="color:var(--t3);font-size:11px;margin-left:8px">{{c.at}}</span>
+        <div style="color:var(--t1);font-size:11px;margin-top:4px">{{c.text}}</div>
+      </div>
+    </div>
+  </div>
+</div>
